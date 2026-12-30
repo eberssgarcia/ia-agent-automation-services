@@ -14,7 +14,7 @@ Un agente de IA interpreta un objetivo y elige herramientas según el contexto y
 |---|---|
 | Análisis de requisitos y diseño con [test-case-generator](.github/skills/test-case-generator/SKILL.md) | Criterios, ambigüedades y [CP de consulta de usuarios](output/test-cases/get-user-test-cases.md) |
 | Automatización con [karate-automation](.github/skills/karate-automation/SKILL.md) | Escenarios por CP, servicio HTTP reutilizable (Service Object Model), datos, contrato e interoperabilidad Java |
-| Pruebas continuas con [cicd-integration](.github/skills/cicd-integration/SKILL.md) | Selección de ambiente y tags, workflow manual y diario, informe HTML y correo SMTP |
+| Pruebas continuas con [cicd-integration](.github/skills/cicd-integration/SKILL.md) | Selección de ambiente y tags, workflow manual y cada cinco minutos, informe HTML y correo SMTP |
 
 **El equipo** aclara requisitos, revisa expectativas, autoriza destinos y configura credenciales. **El agente** puede proponer cambios, escribir archivos, invocar Maven con permiso y contrastar resultados con la [matriz de trazabilidad](output/test-cases/get-user-automation.md). **GitHub Actions** ejecuta el código versionado sin depender del agente conectado. Los filtros y las aserciones son deterministas. La disponibilidad de la API pública puede variar.
 
@@ -100,7 +100,9 @@ Las versiones locales identifican el entorno comprobado. El [POM](automation/api
 
 ## Pruebas continuas
 
-En **Actions → Daily API tests → Run workflow** selecciona `feature/develop`, un ambiente y una suite. Por ejemplo, DEV y `smoke` ejecutan CP001. El cron de `main` solicita una ejecución diaria a las **18:00 UTC (13:00 de Perú)** sobre `feature/develop`. Usa QA y `all` por defecto. PRD queda excluido de la programación.
+En **Actions → Daily API tests → Run workflow** selecciona `feature/develop`, un ambiente y una suite. Por ejemplo, DEV y `smoke` ejecutan CP001. El cron de `main` solicita una ejecución **cada cinco minutos** sobre `feature/develop`. Usa QA y `all` por defecto. PRD queda excluido de la programación.
+
+GitHub puede retrasar u omitir eventos. Con 288 turnos programados al día, cada informe generado puede producir un correo.
 
 El resumen del run permite descargar un ZIP con el informe agregado. El envío por correo se intenta cuando hay informe y la ejecución es programada o `EMAIL_ENABLED=true`. El [procedimiento de Actions](docs/github-actions-setup.md) detalla permisos, filtros y retención.
 

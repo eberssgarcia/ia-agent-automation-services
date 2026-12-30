@@ -2,7 +2,7 @@
 
 [Volver al README](../README.md)
 
-**Objetivo.** Ejecutar una suite manualmente, configurar la ejecución diaria y localizar su evidencia. Necesitas una cuenta con permiso de escritura para lanzar el workflow y permisos de administración para configurar el repositorio. En una copia propia sustituye los enlaces por los de tu repositorio.
+**Objetivo.** Ejecutar una suite manualmente, configurar la ejecución cada cinco minutos y localizar su evidencia. Necesitas una cuenta con permiso de escritura para lanzar el workflow y permisos de administración para configurar el repositorio. En una copia propia sustituye los enlaces por los de tu repositorio.
 
 ## 1. Identificar el workflow y la revisión
 
@@ -85,16 +85,15 @@ El paso de envío necesita los secretos cuando hay informe y la condición de no
 
 Un parámetro inválido bloquea la ejecución. Las pruebas mantienen el código de salida de Maven. Los [comandos locales](test-execution.md) permiten reproducir la selección.
 
-## 6. Interpretar el horario diario
+## 6. Interpretar la frecuencia de ejecución
 
 El evento `schedule` lee el YAML de la rama predeterminada y no recibe los inputs del formulario. El cron tiene cinco campos en orden de minuto, hora, día del mes, mes y día de la semana. Los asteriscos indican todos los valores del campo.
 
-| Cron | Hora UTC | Hora de Perú (UTC−5) | Uso |
-|---|---|---|---|
-| `0 18 * * *` | 18:00 | 13:00 | Programación diaria vigente |
-| `0 13 * * *` | 13:00 | 08:00 | Ejemplo alternativo, inactivo |
+El cron vigente `*/5 * * * *` solicita una ejecución cada cinco minutos (00, 05, 10 y así hasta 55 de cada hora). Esto equivale a 288 turnos al día, con un intento de correo por cada ejecución programada que genere informe. Revisa los límites del proveedor SMTP, el almacenamiento de artifacts y el volumen de solicitudes al destino. Cambiar `EMAIL_ENABLED` solo afecta los envíos manuales.
 
-Sin variables, se ejecuta QA con `all`. Con `DEFAULT_ENVIRONMENT=DEV` y `DEFAULT_TEST_SUITE=negative` se selecciona CP003 en DEV. Si se configura PRD se rechaza la ejecución. GitHub puede retrasar el inicio por carga. Un cambio de horario requiere revisar y actualizar el YAML de `main`. Cambiar solo la rama probada no modifica el disparador.
+Para comprobar el disparador, abre **Actions → Daily API tests**, filtra por evento `schedule` y revisa la rama `main`. El SHA del código probado se encuentra en el informe. Una ejecución manual solo comprueba el camino `workflow_dispatch`.
+
+Sin variables, se ejecuta QA con `all`. Con `DEFAULT_ENVIRONMENT=DEV` y `DEFAULT_TEST_SUITE=negative` se selecciona CP003 en DEV. Si se configura PRD se rechaza la ejecución. GitHub puede retrasar u omitir turnos por carga. Un cambio de horario requiere revisar y actualizar el YAML de `main`. Cambiar solo la rama probada no modifica el disparador.
 
 ## 7. Descargar y validar la evidencia
 

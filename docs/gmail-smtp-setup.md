@@ -31,7 +31,7 @@ En [Repository secrets](https://github.com/eberssgarcia/ia-agent-automation-serv
 | `SMTP_USER` | Dirección completa de la cuenta remitente |
 | `SMTP_PASSWORD` | Contraseña de aplicación recién generada |
 | `SMTP_FROM` | Dirección del remitente autorizado, normalmente la misma de `SMTP_USER` |
-| `SMTP_TO` | Dirección de destino acordada para el informe diario. Mantenerla en Secrets. |
+| `SMTP_TO` | Dirección de destino acordada para cada informe. Mantenerla en Secrets. |
 
 [send_email.py](../automation/ci/send_email.py) abre una conexión SMTP y ejecuta `starttls` con validación de certificado antes de autenticarse. Gmail también ofrece TLS implícito en 465, que requiere otro modo de conexión. Cambiar solamente el puerto a 465 provocaría un error. Véanse los [puertos oficiales de Gmail](https://developers.google.com/workspace/gmail/imap/imap-smtp).
 

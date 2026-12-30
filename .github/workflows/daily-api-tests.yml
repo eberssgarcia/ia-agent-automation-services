@@ -15,7 +15,7 @@ on:
         type: choice
         options: [smoke, regression, negative, all]
   schedule:
-    - cron: '0 18 * * *'
+    - cron: '*/5 * * * *'
 
 permissions:
   contents: read

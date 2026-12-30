@@ -47,7 +47,7 @@ def generate(values, directory=API / "target/karate-reports", output=OUTPUT):
     fields = {
         "Environment": env, "Test Suite": suite.upper(), "Base URL": origin(url),
         "Trigger Type": values["TRIGGER_TYPE"], "Execution ID": run,
-        "Commit SHA": values["GITHUB_SHA"], "Total Scenarios": total,
+        "Commit SHA": values.get("TEST_SHA") or values["GITHUB_SHA"], "Total Scenarios": total,
         "Passed": passed, "Failed": failed, "Skipped": skipped,
         "Pass Rate": f"{passed / total:.1%}" if total else "N/A",
         "Execution Duration": f"{duration / 1000:.3f} s" if duration is not None else "N/A",

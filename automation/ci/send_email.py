@@ -7,6 +7,10 @@ from generate_report import OUTPUT
 
 
 def send(values, directory=OUTPUT):
+    required = ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD", "SMTP_FROM", "SMTP_TO")
+    missing = [name for name in required if not values.get(name)]
+    if missing:
+        raise SystemExit("Faltan Secrets de correo: " + ", ".join(missing))
     message = EmailMessage()
     message["Subject"] = (directory / "subject.txt").read_text()
     message["From"] = values["SMTP_FROM"]

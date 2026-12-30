@@ -15,12 +15,13 @@ on:
         type: choice
         options: [smoke, regression, negative, all]
   schedule:
-    - cron: '0 13 * * *'
+    - cron: '0 18 * * *'
 
 permissions:
   contents: read
 
 env:
+  TEST_REF: ${{ (github.event_name == 'schedule' || github.ref == 'refs/heads/main') && 'refs/heads/feature/develop' || github.sha }}
   INPUT_ENV: ${{ inputs.environment }}
   INPUT_SUITE: ${{ inputs.test_suite }}
   DEFAULT_ENVIRONMENT: ${{ vars.DEFAULT_ENVIRONMENT }}
@@ -30,13 +31,16 @@ jobs:
   parameters:
     runs-on: ubuntu-latest
     outputs:
+      revision: ${{ steps.checkout.outputs.commit }}
       environment: ${{ steps.params.outputs.environment }}
       suite: ${{ steps.params.outputs.suite }}
       slug: ${{ steps.params.outputs.slug }}
       trigger: ${{ steps.params.outputs.trigger }}
     steps:
       - uses: actions/checkout@v4
+        id: checkout
         with:
+          ref: ${{ env.TEST_REF }}
           persist-credentials: false
       - id: params
         run: python3 automation/ci/pipeline.py resolve
@@ -56,6 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ needs.parameters.outputs.revision }}
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
@@ -70,6 +75,7 @@ jobs:
         id: reports
         if: always() && steps.karate.outcome != 'skipped'
         env:
+          TEST_SHA: ${{ needs.parameters.outputs.revision }}
           MAVEN_OUTCOME: ${{ steps.karate.outcome }}
         run: python3 automation/ci/generate_report.py
       - uses: actions/upload-artifact@v4
@@ -80,7 +86,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Notify by email
-        if: always() && steps.reports.outcome == 'success' && vars.EMAIL_ENABLED == 'true'
+        if: always() && steps.reports.outcome == 'success' && (github.event_name == 'schedule' || vars.EMAIL_ENABLED == 'true')
         env:
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}

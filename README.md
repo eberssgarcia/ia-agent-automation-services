@@ -35,7 +35,9 @@ y [guía de ejecución](automation/api/README.md).
 
 El [workflow diario](.github/workflows/daily-api-tests.yml) reutiliza el runner de HU001.
 En Actions → Daily API tests → Run workflow elegir, por ejemplo, DEV y smoke.
-La ejecución programada a las 08:00 de Perú usa QA y all salvo configuración explícita.
+La ejecución programada a las 13:00 de Perú usa QA y all salvo configuración explícita.
 PRD solo admite ejecución manual contra la demostración autorizada.
 
 [Configuración de ambientes, reportes y correo](.github/skills/cicd-integration/references/operations.md) · [Comandos Maven](automation/api/README.md)
+
+El workflow en main ejecuta diariamente feature/develop. Los dos jobs usan la misma revisión. Configurar SMTP_TO en Secrets con el destinatario del informe diario.

@@ -49,10 +49,10 @@ class Reporting(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             values = dict(ENVIRONMENT="qa", TEST_SUITE="negative", TRIGGER_TYPE="MANUAL",
-                          GITHUB_RUN_ID="123", GITHUB_SHA="abc", GITHUB_SERVER_URL="https://github.com",
+                          GITHUB_RUN_ID="123", GITHUB_SHA="abc", TEST_SHA="tested-revision", GITHUB_SERVER_URL="https://github.com",
                           GITHUB_REPOSITORY="example/test", MAVEN_OUTCOME="success",
                           QA_BASE_URL="https://user:hidden@example.invalid:8443/private?token=hidden",
-                          SMTP_HOST="example.invalid", SMTP_USER="test", SMTP_PASSWORD="",
+                          SMTP_HOST="example.invalid", SMTP_USER="test", SMTP_PASSWORD="mock",
                           SMTP_FROM="a@example.invalid", SMTP_TO="b@example.invalid")
             self.assertEqual(origin(values["QA_BASE_URL"]), "https://example.invalid:8443")
             self.assertFalse(generate(values, root, root))
@@ -62,9 +62,12 @@ class Reporting(unittest.TestCase):
             self.assertTrue(generate(values, root, root))
             for name in ("index.html", "email.html"):
                 content = (root / name).read_text()
+                self.assertIn("tested-revision", content)
                 self.assertNotIn("hidden", content)
                 self.assertNotIn("private", content)
                 self.assertIn("50.0%", content)
+            with self.assertRaisesRegex(SystemExit, "SMTP_TO"):
+                send(dict(values, SMTP_TO=""), root)
             send(values, root)
             message = smtp.return_value.__enter__.return_value.send_message.call_args.args[0]
             self.assertIn("[PASSED][QA][NEGATIVE]", message["Subject"])

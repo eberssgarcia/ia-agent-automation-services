@@ -10,7 +10,7 @@ que el destino coincide con el aprobado.
 
 ## Scheduled Execution Defaults
 
-El cron `*/5 * * * *` solicita una ejecución cada cinco minutos (hasta 288 turnos al día).
+El cron `2-57/5 * * * *` solicita una ejecución cada cinco minutos (hasta 288 turnos al día).
 GitHub puede retrasarla. Mantener el workflow en la rama predeterminada.
 El evento schedule ignora los inputs. Sin variables se ejecuta QA + all.
 Por ejemplo, DEFAULT_ENVIRONMENT=DEV y DEFAULT_TEST_SUITE=negative ejecutan

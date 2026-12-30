@@ -89,7 +89,7 @@ Un parámetro inválido bloquea la ejecución. Las pruebas mantienen el código 
 
 El evento `schedule` lee el YAML de la rama predeterminada y no recibe los inputs del formulario. El cron tiene cinco campos en orden de minuto, hora, día del mes, mes y día de la semana. Los asteriscos indican todos los valores del campo.
 
-El cron vigente `*/5 * * * *` solicita una ejecución cada cinco minutos (00, 05, 10 y así hasta 55 de cada hora). Esto equivale a 288 turnos al día, con un intento de correo por cada ejecución programada que genere informe. Revisa los límites del proveedor SMTP, el almacenamiento de artifacts y el volumen de solicitudes al destino. Cambiar `EMAIL_ENABLED` solo afecta los envíos manuales.
+El cron vigente `2-57/5 * * * *` solicita una ejecución cada cinco minutos (02, 07, 12 y así hasta 57 de cada hora). Esto equivale a 288 turnos al día, con un intento de correo por cada ejecución programada que genere informe. Revisa los límites del proveedor SMTP, el almacenamiento de artifacts y el volumen de solicitudes al destino. Cambiar `EMAIL_ENABLED` solo afecta los envíos manuales.
 
 Para comprobar el disparador, abre **Actions → Daily API tests**, filtra por evento `schedule` y revisa la rama `main`. El SHA del código probado se encuentra en el informe. Una ejecución manual solo comprueba el camino `workflow_dispatch`.
 

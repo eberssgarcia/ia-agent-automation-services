@@ -15,7 +15,8 @@ on:
         type: choice
         options: [smoke, regression, negative, all]
   schedule:
-    - cron: '2-57/5 * * * *'
+    # 15:00 en Perú (UTC-5)
+    - cron: '0 20 * * *'
 
 permissions:
   contents: read

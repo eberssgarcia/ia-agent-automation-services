@@ -10,11 +10,11 @@ que el destino coincide con el aprobado.
 
 ## Scheduled Execution Defaults
 
-El cron `2-57/5 * * * *` solicita una ejecución cada cinco minutos (hasta 288 turnos al día).
+El cron `0 20 * * *` solicita una ejecución todos los días a las 15:00 de Perú.
 GitHub puede retrasarla. Mantener el workflow en la rama predeterminada.
 El evento schedule ignora los inputs. Sin variables se ejecuta QA + all.
 Por ejemplo, DEFAULT_ENVIRONMENT=DEV y DEFAULT_TEST_SUITE=negative ejecutan
-CP003 cada cinco minutos. Un valor inválido o PRD detiene el primer job antes de Maven.
+CP003 todos los días a las 15:00 de Perú. Un valor inválido o PRD detiene el primer job antes de Maven.
 
 ## Environment Management y GitHub Variables
 
@@ -76,6 +76,6 @@ variable del repositorio solo cuando todos los ambientes tengan configuración.
 El asunto incluye estado, ambiente y suite. La prueba unitaria sustituye SMTP
 por un doble local. Nunca usar credenciales reales en pruebas locales.
 
-El workflow en main ejecuta cada cinco minutos el código de feature/develop. Los dos jobs usan la misma revisión. Configurar SMTP_TO en Secrets con el destinatario de cada informe.
+El workflow en main ejecuta todos los días a las 15:00 de Perú el código de feature/develop. Los dos jobs usan la misma revisión. Configurar SMTP_TO en Secrets con el destinatario de cada informe.
 
 [Configuración de Actions](../../../../docs/github-actions-setup.md) · [Correo y rotación](../../../../docs/gmail-smtp-setup.md)

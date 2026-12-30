@@ -1,21 +1,53 @@
-
+# Maven y compilación Java
 target/
+.m2/
+*.class
+*.jar.original
+javac.*.args
+hs_err_pid*.log
+
+# Informes y paquetes de ejecución
 karate-reports/
+karate-reports_*/
 surefire-reports/
+failsafe-reports/
+quality-report/
+karate-report-*.zip
+karate-reports*.zip
 *.log
-*.tmp
-*.swp
+*.log.*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Sistema operativo y edición local
 .DS_Store
 Thumbs.db
+.idea/
+*.iml
+*.swp
+*.swo
+*.tmp
+*~
+
+# Variables y credenciales privadas
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 *.p12
+*.pfx
 *.jks
+*.keystore
+id_rsa
+id_ed25519
 credentials.*
 secrets.*
-.m2/
-
-__pycache__/
-*.pyc

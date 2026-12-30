@@ -1,5 +1,7 @@
 # Pruebas de servicios REST
 
+[Inicio](../../README.md) · [Instalación paso a paso](../../docs/getting-started.md) · [Ambientes](../../docs/environments.md) · [Ejecución y evidencia](../../docs/test-execution.md)
+
 ## Instalación
 
 Instalar JDK 17 y Maven 3.9 o superior. Comprobar con `java -version` y

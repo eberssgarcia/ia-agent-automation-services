@@ -10,7 +10,7 @@ que el destino coincide con el aprobado.
 
 ## Scheduled Execution Defaults
 
-El cron 0 18 * * * solicita la ejecución diaria a las 18:00 UTC, 13:00 en Perú.
+El cron `0 18 * * *` solicita la ejecución diaria a las 18:00 UTC, 13:00 en Perú.
 GitHub puede retrasarla. Mantener el workflow en la rama predeterminada.
 El evento schedule ignora los inputs. Sin variables se ejecuta QA + all.
 Por ejemplo, DEFAULT_ENVIRONMENT=DEV y DEFAULT_TEST_SUITE=negative ejecutan
@@ -71,9 +71,11 @@ del runner antes de introducir datos privados.
 
 El envío es obligatorio en ejecuciones programadas, incluso con fallos de Maven si hay informe. Configurar como Secrets
 SMTP_HOST, SMTP_PORT (587 por defecto), SMTP_USER, SMTP_PASSWORD, SMTP_FROM y SMTP_TO
-en el Environment. Usar un servidor con STARTTLS. Para notificaciones manuales activar EMAIL_ENABLED=true como
+en el repositorio o en el Environment autorizado. Usar un servidor con STARTTLS. Para notificaciones manuales activar EMAIL_ENABLED=true como
 variable del repositorio solo cuando todos los ambientes tengan configuración.
 El asunto incluye estado, ambiente y suite. La prueba unitaria sustituye SMTP
 por un doble local. Nunca usar credenciales reales en pruebas locales.
 
 El workflow en main ejecuta diariamente feature/develop. Los dos jobs usan la misma revisión. Configurar SMTP_TO en Secrets con el destinatario del informe diario.
+
+[Configuración de Actions](../../../../docs/github-actions-setup.md) · [Correo y rotación](../../../../docs/gmail-smtp-setup.md)

@@ -99,8 +99,8 @@ Mantener las instrucciones principales concisas y trasladar detalles extensos a 
 | Skill               | Entrada            | Salida                                   | Estado       |
 | ------------------- | ------------------ | ---------------------------------------- | ------------ |
 | test-case-generator | HU, OpenAPI, cURL  | CP Markdown y trazabilidad               | Implementada |
-| karate-automation   | CP y contrato REST | Features Karate y configuración Maven    | Planificada  |
-| cicd-integration    | Suite ejecutable   | Workflow GitHub Actions y notificaciones | Planificada  |
+| karate-automation   | CP y contrato REST | Features Karate y configuración Maven    | Implementada |
+| cicd-integration    | Suite ejecutable   | Workflow GitHub Actions y notificaciones | Implementada |
 
 ## 9. Flujo de integración
 
@@ -115,7 +115,7 @@ flowchart TD
     G --> E[Reporte por correo]
 ```
 
-Flujo objetivo del MVP: las dos últimas Skills aún deben implementarse. GitHub Actions ejecutará las pruebas versionadas sin requerir un LLM en cada ejecución.
+Las tres Skills están implementadas. GitHub Actions ejecuta las pruebas versionadas sin requerir un LLM en cada ejecución. El envío depende del evento y de la configuración SMTP.
 
 ## 10. Checklist de validación
 
@@ -132,3 +132,5 @@ Flujo objetivo del MVP: las dos últimas Skills aún deben implementarse. GitHub
 
 - [Agent Skills — Specification](https://agentskills.io/specification)
 - [VS Code — Agent Skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills)
+
+[Catálogo de Skills](../README.md) · [Inicio](../../../README.md)

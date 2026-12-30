@@ -1,7 +1,7 @@
 # Agent Engineering — Guía de agentes
 
 ## 1. Concepto
-Un agente es un sistema que interpreta objetivos, selecciona capacidades, utiliza herramientas y evalúa resultados. Un Custom Agent de Copilot configura el comportamiento de un agente existente; no implementa un runtime independiente.
+Un agente es un sistema que interpreta objetivos, selecciona capacidades, utiliza herramientas y evalúa resultados. Un Custom Agent de Copilot configura el comportamiento de un agente existente dentro del entorno que lo aloja.
 
 ## 2. Ubicación y nomenclatura
 En este proyecto utilizamos las convenciones de GitHub Copilot en VS Code:
@@ -13,7 +13,7 @@ En este proyecto utilizamos las convenciones de GitHub Copilot en VS Code:
 Usar kebab-case para el nombre del archivo. Ejemplo: `quality-engineer.agent.md`.
 
 ## 3. Estructura de un agente
-El frontmatter YAML contiene metadatos; el cuerpo Markdown contiene instrucciones.
+El frontmatter YAML contiene metadatos. El cuerpo Markdown contiene instrucciones.
 
 | Sección | Responsabilidad |
 |---|---|
@@ -76,24 +76,27 @@ Las restricciones escritas no sustituyen permisos técnicos, sandboxing ni contr
 
 ```mermaid
 flowchart TD
-    U[Usuario] --> A[Quality Engineer Agent]
+    U[Usuario] --> A[Services Quality Engineer Agent]
     A --> S[Agent Skill]
+    S --> G[test-case-generator]
+    S --> K[karate-automation]
+    S --> D[cicd-integration]
     A --> T[Herramientas autorizadas]
     S -. Instrucciones y recursos .-> A
     T --> R[Entregables y evidencias]
     R --> A
 ```
 
-El agente interpreta y coordina; la Skill proporciona un procedimiento; la herramienta realiza operaciones. Una Skill puede reutilizarse en varios agentes compatibles. Mencionar una Skill no garantiza su descubrimiento ni restringe por sí solo el acceso a otras Skills.
+El agente interpreta y coordina. La Skill proporciona un procedimiento y la herramienta realiza operaciones. Una Skill puede reutilizarse en varios agentes compatibles. Mencionar una Skill no garantiza su descubrimiento ni restringe por sí solo el acceso a otras Skills.
 
 ## 7. Agente del proyecto
 `quality-engineer.agent.md`: Services Quality Engineer Agent.
 
-| Skill | Estado inicial |
+| Skill | Estado |
 |---|---|
 | test-case-generator | Implementada y reconocida según la prueba del usuario |
 | karate-automation | Implementada para HU001 |
-| cicd-integration | Implementada, pendiente de ejecución en GitHub |
+| cicd-integration | Implementada. Ejecución manual y envío confirmados por el responsable |
 
 ## 8. Checklist de validación
 - [ ] El agente aparece en el selector de Copilot.
@@ -126,3 +129,14 @@ Para una petición de ejecución diaria, el agente reutiliza los CP y el runner.
 La Skill cicd-integration valida los parámetros antes de seleccionar el GitHub Environment.
 La protección de PRD es independiente del tag elegido. Un resultado local acredita
 el comportamiento del código. Para acreditar una ejecución remota se necesita el run de Actions.
+
+## 12. Crear y comprobar un Custom Agent
+
+1. Abre la raíz en un entorno compatible y crea un archivo con el nombre indicado en la sección 2. Copia la plantilla de la sección 4 y ajusta el YAML y el cuerpo. Evita duplicar el agente existente si solo cambia una Skill.
+2. Establece qué puede decidir el agente, qué entregable debe producir y cuándo debe detenerse. Enlaza los procedimientos disponibles y limita el acceso a herramientas según la tarea. Usa como referencia el [agente del proyecto](quality-engineer.agent.md).
+3. Abre una nueva conversación y selecciona el agente por su nombre. Si falta, revisa la ubicación y los delimitadores del frontmatter.
+4. Prueba en modo lectura «Relaciona HU001 con sus CP sin modificar archivos». Comprueba que recupera CP001–CP004 y distingue la regla de CP004 de los criterios numerados.
+5. Prueba una solicitud incompleta como «Automatiza un ID de formato inválido sin estado esperado». Debe identificar la ambigüedad y pedir aclaración. Revisa que no haya solicitudes externas ni cambios inesperados con `git status -sb`.
+6. Registra la versión del cliente, solicitud, acciones observadas y resultado. Una suite verde de Maven solo comprueba los escenarios ejecutados.
+
+[Inicio](../../README.md) · [Arquitectura](../../docs/architecture.md) · [Guía de Skills](../skills/README.md)
